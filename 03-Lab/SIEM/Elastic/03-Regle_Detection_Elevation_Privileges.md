@@ -61,10 +61,6 @@ sequence by user.target.name with maxspan=10m
 | `with maxspan=10m` | Les deux doivent survenir en **moins de 10 minutes** |
 | `[... 4720]` puis `[... 4728]` | D'abord la **création**, ensuite l'**élévation** (l'ordre compte) |
 
-> **Choix du champ de corrélation :** `user.target.name` est le champ ECS qui porte le
-> compte concerné dans les deux événements. Ne pas utiliser `winlog.event_data.TargetSid` :
-> dans le 4728, ce champ désigne le **groupe**, pas le compte, et la séquence ne matche jamais.
-
 ### Suppression des alertes (anti-bruit)
 - **Supprimer les alertes par** : `user.target.name`
 - **Par période de temps** : `5 minutes`
