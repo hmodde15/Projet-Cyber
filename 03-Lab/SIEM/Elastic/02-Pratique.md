@@ -121,8 +121,6 @@ Get-WinEvent -LogName "Microsoft-Windows-Sysmon/Operational" -MaxEvents 5 | Form
 | `Get-Service Sysmon64` | Doit afficher **Running** |
 | `Get-WinEvent -LogName "…Sysmon/Operational"` | Affiche les derniers événements Sysmon en local |
 
-> [!NOTE]
-> Dans ISE, la sortie de Sysmon s'affiche en rouge avec `NativeCommandError`. Ce n'est pas une erreur : Sysmon écrit sur le flux d'erreur. Le message `Sysmon64 started` confirme l'installation.
 
 Commandes utiles par la suite :
 
@@ -157,5 +155,4 @@ Pour générer des événements à coup sûr, lancer `notepad.exe` (Event ID **1
 > - Sur un contrôleur de domaine, l'agent s'installe **en mode privilégié** (sans `--unprivileged`).
 > - `--insecure` est nécessaire tant que le Fleet Server utilise un certificat auto-signé.
 > - **System** collecte Security, System et Application ; **Windows** collecte PowerShell et Sysmon.
-> - Une modification de politique est poussée automatiquement aux agents et augmente le numéro de révision.
-> - Sysmon s'installe avec une configuration (`-i <config>`) et se met à jour avec `-c <config>` ; ses événements arrivent dans `windows.sysmon_operational`.
+
