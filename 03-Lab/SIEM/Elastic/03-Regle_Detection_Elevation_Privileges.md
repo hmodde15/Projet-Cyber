@@ -65,10 +65,6 @@ sequence by user.target.name with maxspan=10m
 - **Supprimer les alertes par** : `user.target.name`
 - **Par période de temps** : `5 minutes`
 
-> Un même compte peut générer plusieurs événements proches. La suppression par
-> `user.target.name` garantit **1 compte = 1 alerte**. Ne pas utiliser `agent.id` :
-> cela fusionnerait deux attaques distinctes sur la même machine.
-
 ![Source, requête EQL et suppression des alertes](00-Images/03-Regle_03_Requete_EQL.png)
 
 ---
