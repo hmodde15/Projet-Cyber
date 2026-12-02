@@ -207,12 +207,3 @@ Aperçu de la règle finalisée :
 - Un ajout à un groupe génère **un seul** 4728 ; plusieurs alertes proviennent
   d'essais qui se chevauchent, pas de l'ajout lui-même.
 ```
-
----
-
-## 9. Pour aller plus loin
-
-- Brancher une **action e-mail / webhook** pour notifier un outil externe (ex. ticket GLPI).
-- Décliner le même principe sur d'autres séquences : Kerberoasting (4769), DCSync (4662),
-  création de tâche planifiée suspecte, etc.
-- Comparer la détection Elastic avec l'équivalent Wazuh / Splunk sur la même maquette.
