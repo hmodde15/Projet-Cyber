@@ -203,14 +203,3 @@ event.code : "4624" and user.name : "AttaqueTest210"
 été créé comme **porte dérobée dormante**, mais pas encore utilisé. Le détecter à ce
 stade, avant toute exploitation, est exactement l'intérêt de la règle de corrélation.
 
-### 8.3 Pivots restants
-
-- **Origine de `mal.ps1`** — le fichier est dans `C:\Users\Administrateur\Downloads\` ;
-  chercher l'event Sysmon 11 (création de fichier) pour savoir d'où il vient.
-- **Hash du fichier** — via Sysmon 15 (hash au téléchargement), Sysmon 23/26 (suppression
-  archivée), ou `Get-FileHash` sur la machine. Le hash vu dans l'event 1 est celui de
-  l'interpréteur (`powershell.exe`), **pas** du script.
-- **Timeline Elastic** — assembler la chronologie dans **Security → Chronologies** pour
-  une vue unique partageable.
-
----
