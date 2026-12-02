@@ -29,9 +29,14 @@ d'installation pour ces étapes.
 
 ## 2. Type de règle
 
-**Security → Rules → Create new rule → Correlation d'événements (Event Correlation / EQL)**.
+**Security → Rules → Create new rule**.
 
-C'est le seul type qui permet de détecter une **séquence** d'événements liés dans le temps.
+![Création d'une règle depuis la page Règles de détection (SIEM)](00-Images/03-Regle_01_Creer_regle.png)
+
+Choisir le type **Corrélation d'événements** (Event Correlation / EQL). C'est le seul
+type qui permet de détecter une **séquence** d'événements liés dans le temps.
+
+![Sélection du type Corrélation d'événements](00-Images/03-Regle_02_Type_correlation.png)
 
 ---
 
@@ -68,6 +73,8 @@ sequence by user.target.name with maxspan=10m
 > `user.target.name` garantit **1 compte = 1 alerte**. Ne pas utiliser `agent.id` :
 > cela fusionnerait deux attaques distinctes sur la même machine.
 
+![Source, requête EQL et suppression des alertes](00-Images/03-Regle_03_Requete_EQL.png)
+
 ---
 
 ## 4. À propos de la règle
@@ -79,6 +86,8 @@ sequence by user.target.name with maxspan=10m
 | **Score de risque** | 85 |
 | **Balises** | Active Directory, Privilege Escalation, Persistence, T1098 |
 
+![Nom, description, sévérité, score de risque et balises](00-Images/03-Regle_04_A_propos.png)
+
 ### Faux positifs documentés
 - Promotion légitime d'un administrateur validée par un ticket ou une demande RH.
 - Provisionnement automatisé de comptes de service par un outil d'administration connu.
@@ -89,6 +98,8 @@ sequence by user.target.name with maxspan=10m
 | Persistence (TA0003) | T1136.002 — Create Account: Domain Account |
 | Persistence (TA0003) | T1098 — Account Manipulation |
 | Privilege Escalation (TA0004) | T1078.002 — Valid Accounts: Domain Accounts |
+
+![Faux positifs, tactiques MITRE ATT&CK et champs en surbrillance](00-Images/03-Regle_05_MITRE_surbrillance.png)
 
 ### Champs en surbrillance
 Affichés en haut de chaque alerte pour un diagnostic immédiat :
@@ -137,6 +148,8 @@ Les valeurs (compte, auteur, machine) sont dans les **Champs en surbrillance** c
 > Le Markdown est rendu dans le guide d'investigation et dans la description d'un
 > modèle de cas, mais **pas** dans le champ Description de la règle (texte brut).
 
+![Guide d'investigation en Markdown et auteur de la règle](00-Images/03-Regle_06_Guide_investigation.png)
+
 ---
 
 ## 5. Planification
@@ -145,6 +158,8 @@ Les valeurs (compte, auteur, machine) sont dans les **Champs en surbrillance** c
 |---|---|
 | S'exécute toutes les | 5 minutes |
 | Temps de récupération supplémentaire | 1 à 11 minutes (légèrement > fenêtre de non-couverture) |
+
+![Planification de la règle](00-Images/03-Regle_07_Planification.png)
 
 ---
 
@@ -160,6 +175,8 @@ Action **Cases** :
 
 > Le regroupement par `user.target.name` est **aligné** avec la suppression :
 > même compte → 1 alerte → 1 cas.
+
+![Action Cases : regroupement par user.target.name](00-Images/03-Regle_08_Action_cases.png)
 
 ---
 
@@ -180,6 +197,10 @@ Write-Host "$u créé à $(Get-Date -Format HH:mm:ss)"
 - 1 alerte dans **Security → Alerts**, sévérité Critical
 - 1 cas auto-créé dans **Security → Cases**, regroupé par compte
 - Les champs en surbrillance et le guide d'investigation remplis dans l'alerte
+
+Aperçu de la règle finalisée :
+
+![Aperçu de la règle : À propos et Définition](00-Images/03-Regle_09_Apercu_final.png)
 
 ---
 
