@@ -195,15 +195,3 @@ Aperçu de la règle finalisée :
 ![Aperçu de la règle : À propos et Définition](00-Images/03-Regle_09_Apercu_final.png)
 
 ---
-
-## 8. Points clés retenus
-
-- Une règle de **séquence** (EQL) est plus pertinente qu'une détection d'événement
-  isolé : elle distingue une vraie attaque d'une opération d'administration normale.
-- Le **champ de corrélation** doit exister et porter la même valeur dans tous les
-  événements de la séquence (`user.target.name`, pas `TargetSid`).
-- La **suppression** et le **regroupement des cas** doivent viser la même unité
-  d'incident (ici le compte) pour éviter le bruit sans masquer d'attaques distinctes.
-- Un ajout à un groupe génère **un seul** 4728 ; plusieurs alertes proviennent
-  d'essais qui se chevauchent, pas de l'ajout lui-même.
-```
