@@ -151,3 +151,66 @@ privilèges** — MITRE **T1136.002**, **T1098**, **T1078.002**.
 4. Documenter le cas et le clôturer.
 
 ---
+
+## 8. Investigation approfondie (pivots N2)
+
+### 8.1 D'où vient l'acteur ? (corrélation LogonId → 4624)
+
+Chaque action est rattachée à une session de connexion identifiée par un `LogonId`.
+On le récupère sur l'événement d'attaque, puis on retrouve la session d'origine.
+
+**Étape A — LogonId de l'acteur**, depuis l'événement 4728 :
+```
+event.code : "4728" and user.target.name : "AttaqueTest210"
+```
+![LogonId de l'acteur sur l'événement 4728](00-Images/04-Analyse_08_LogonId_acteur.png)
+
+```
+winlog.event_data.SubjectLogonId = 0x15d6a9
+```
+
+**Étape B — retrouver la session** (événement 4624 portant le même identifiant) :
+```
+event.code : "4624" and winlog.event_data.TargetLogonId : "0x15d6a9" and host.name : "adhugo"
+```
+![Session d'ouverture 4624 : LogonType 2 et IP source](00-Images/04-Analyse_09_Session_4624.png)
+
+| Champ | Valeur | Lecture |
+|---|---|---|
+| `winlog.event_data.LogonType` | **2** | Connexion **interactive** (console locale) |
+| `host.ip` / `source.ip` | `192.168.81.149` (+ `fe80::...`) | L'IP de **adhugo** lui-même |
+| Heure d'ouverture | 11:00:34 | Session réutilisée jusqu'à l'action de 13:43 |
+
+**Conclusion :** l'action a été réalisée en **session interactive locale**, directement
+sur la console du DC (cohérent avec le lab, où la commande a été tapée sur place).
+
+> **Grille de lecture SOC — ce que le LogonType change au verdict :**
+> - **Type 2** (ici) → accès physique/console local.
+> - **Type 10** depuis une **IP externe** → compromission **RDP** à distance : scénario d'attaque réel.
+> - **Type 3** → accès réseau (partage, PsExec, mouvement latéral).
+>
+> Dans une vraie intrusion, c'est **ce champ** qui dit si l'attaquant était au clavier
+> sur place ou pilotait la machine à distance.
+
+### 8.2 Le compte créé a-t-il servi ?
+
+```
+event.code : "4624" and user.name : "AttaqueTest210"
+```
+![Aucune connexion du compte AttaqueTest210](00-Images/04-Analyse_10_Compte_inutilise.png)
+
+**Aucun résultat** : le compte `AttaqueTest210` **n'a jamais ouvert de session**. Il a
+été créé comme **porte dérobée dormante**, mais pas encore utilisé. Le détecter à ce
+stade, avant toute exploitation, est exactement l'intérêt de la règle de corrélation.
+
+### 8.3 Pivots restants
+
+- **Origine de `mal.ps1`** — le fichier est dans `C:\Users\Administrateur\Downloads\` ;
+  chercher l'event Sysmon 11 (création de fichier) pour savoir d'où il vient.
+- **Hash du fichier** — via Sysmon 15 (hash au téléchargement), Sysmon 23/26 (suppression
+  archivée), ou `Get-FileHash` sur la machine. Le hash vu dans l'event 1 est celui de
+  l'interpréteur (`powershell.exe`), **pas** du script.
+- **Timeline Elastic** — assembler la chronologie dans **Security → Chronologies** pour
+  une vue unique partageable.
+
+---
