@@ -96,6 +96,32 @@ _path=="conn" | cut id.orig_h, id.resp_h | sort | uniq -c | sort -r
 _path=="conn" | count() by id.resp_p | sort -r count
 ```
 
+#### Exemple : lire le résultat de `count() by _path | sort -r`
+
+![Répartition des logs Zeek dans Brim](00-Images/brim_count_by_path.png)
+
+PCAP de 24,8 Ko couvrant 5 minutes : petit, mais avec de l'activité variée.
+
+| `_path` | Nombre | Ce que ça indique |
+|:--|:-:|:--|
+| `conn` | 72 | 72 connexions au total : c'est la base, tous les autres logs en découlent |
+| `files` | 41 | **Beaucoup de fichiers transférés** pour 72 connexions : premier endroit à creuser (`_path=="files"` → noms, types MIME, hashs) |
+| `http` | 32 | Trafic web **en clair** : les URL, hôtes et User-Agents sont lisibles |
+| `dce_rpc` | 19 | Appels **RPC Windows** : machines Windows sur le réseau, et piste possible de mouvement latéral ou d'exécution à distance |
+| `dns` | 15 | Domaines résolus : à croiser avec `http` et `ssl` |
+| `ssl` | 12 | Sessions **TLS** : contenu chiffré, mais le **SNI** (`server_name`) donne le domaine |
+| `x509` | 9 | Certificats vus pendant les sessions TLS : un certificat **auto-signé** est suspect |
+| `stats` | 3 | Statistiques internes de Zeek : sans intérêt pour l'enquête |
+| `capture_loss` | 1 | Indique si Zeek a perdu des paquets : à vérifier pour savoir si la capture est **fiable** |
+| `weird` | 1 | Une **anomalie protocolaire** relevée par Zeek : à regarder, souvent rapide |
+| `notice` | 1 | Un événement que **Zeek juge notable** (certificat invalide, scan…) : à lire en priorité |
+
+> [!TIP]
+> Ordre de lecture conseillé sur ce résultat : **`notice`** et **`weird`** (1 ligne chacun, lus en quelques secondes), puis les **alertes Suricata**, puis **`files`** et **`http`**. Les gros volumes (`conn`) ne servent qu'à **contextualiser** ce qu'on a trouvé.
+
+> [!NOTE]
+> Les alertes Suricata ne sont pas un `_path` Zeek : ce comptage ne permet pas de les voir. Il faut les chercher à part avec `event_type=="alert"`.
+
 ### Alertes Suricata
 
 ```text
