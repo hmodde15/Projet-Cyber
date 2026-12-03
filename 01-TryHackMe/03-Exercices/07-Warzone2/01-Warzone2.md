@@ -216,15 +216,11 @@ _path=="dns" (64.225.65.166 or 142.93.211.176) | cut ts, id.orig_h, id.resp_h, q
 **Réponse** : `2partscow[.]top`
 
 > [!NOTE]
-> **Construction de la requête des questions 9 et 10.** J'avais l'idée de la démarche : partir des **IP** pour retrouver les **domaines** dans les réponses DNS. La requête était un peu compliquée à écrire, alors je l'ai construite avec l'aide de l'IA. Les points qui me bloquaient :
-> - Le champ **`answers`** est une **liste** (une requête DNS peut renvoyer plusieurs IP) : on ne peut pas écrire `answers == …`. Il faut soit `"64.225.65.166" in answers`, soit une recherche en texte libre comme ci-dessus.
-> - Les IP doivent être écrites **en clair** dans la requête : le défang (`[.]`) sert uniquement au rapport.
-> - Les parenthèses autour du `or` évitent que `_path=="dns"` ne s'applique qu'à la première IP.
-
+> **Construction de la requête des questions 9 et 10.** J'avais l'idée de la démarche : partir des **IP** pour retrouver les **domaines** dans les réponses DNS. La requête était un peu compliquée à écrire, alors je l'ai construite avec l'aide de l'IA.
 ---
 
 > [!TIP]
 > **À retenir**
 > - **L'extension ne prouve rien** : `gap1.cab` est une DLL (`draw.dll`). Toujours vérifier avec `file`.
-> - Une alerte **« Not Suspicious Traffic »** peut cacher l'infrastructure de l'attaquant : un certificat OpenSSL par défaut sur Internet est un signal faible à vérifier.
-> - Pour relier une IP à ses domaines : les **réponses DNS** du PCAP (`answers`) et le **DNS passif** de VirusTotal.
+> - Une alerte **« Not Suspicious Traffic »** peut cacher l'infrastructure de l'attaquant.
+> - Pour relier une IP à ses domaines : les **réponses DNS** du PCAP (`answers`) et le **DNS** de VirusTotal.
