@@ -58,6 +58,9 @@
 | `head N` / `tail N` | Les N premiers / derniers résultats |
 | `put x := a + b` | Créer un champ calculé |
 
+> [!WARNING]
+> Le champ de comptage n'a pas le même nom selon l'opérateur : **`count`** après `count() by …`, mais **`_uniq`** après `uniq -c`. Après `uniq -c`, écrire `sort -r _uniq` (ou `sort -r` sans champ) ; `sort -r count` renvoie *Sort field count not present in input*.
+
 ### Les types de logs Zeek (`_path`)
 
 | `_path` | Contenu | Champs utiles |
