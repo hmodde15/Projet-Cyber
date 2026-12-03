@@ -47,8 +47,6 @@ event_type=="alert" | count() by alert.signature, alert.category | sort -r count
 
 **Réponse** : `ET MALWARE MirrorBlast CnC Activity M3`
 
-> [!NOTE]
-> Après `uniq -c`, Brim nomme le champ de comptage **`_uniq`** (et non `count`) : `sort -r count` renvoie alors *Sort field count not present in input*. Il faut écrire `sort -r _uniq`, ou utiliser `count() by …` qui crée bien un champ `count`.
 
 ### Question 2 — Quelle est l'IP source ? (format défangé)
 
