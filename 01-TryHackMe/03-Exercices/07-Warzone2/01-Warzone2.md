@@ -102,8 +102,6 @@ file gap1.cab
 `gap1.cab` **n'est pas une archive CAB** : c'est une **DLL Windows 32 bits** (`PE32 executable (DLL)`). L'extension `.cab` sert à la faire passer pour une archive inoffensive (**masquerading**).
 
 > [!WARNING]
-> Piège dans lequel je suis tombé : `7z x gap1.cab` affiche `Can not open the file as [Cab] archive` puis `The file is open as [PE] archive`. 7z présente alors les **sections internes de la DLL** (`.text`, `.rdata`, `.data`, `.rsrc`, `.reloc`) comme des fichiers, alors qu'il n'y a **rien d'autre dedans**. Les métadonnées affichées donnent quand même le nom d'origine : `OriginalFilename: draw.dll`.
->
 > Réflexe à retenir : **l'extension ne prouve rien**, toujours vérifier avec `file` (ou les magic bytes : `4D 5A` = `MZ` = exécutable Windows).
 
 On calcule ensuite le hash pour VirusTotal :
