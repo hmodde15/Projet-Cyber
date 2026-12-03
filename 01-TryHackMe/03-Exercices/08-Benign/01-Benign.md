@@ -80,9 +80,6 @@ index=win_eventlogs schtasks CommandLine="*OfficUpdater*"
 
 La tâche **`OfficUpdater`** (faute volontaire, pour imiter « Office Updater ») lance un `update.exe` depuis le dossier **`Temp`** de l'utilisateur **à chaque démarrage** (`/sc onstart`) : c'est un mécanisme de **persistance**.
 
-> [!NOTE]
-> Dans ma première version, j'avais recopié toute la ligne de commande dans le filtre, en échappant chaque `\` et chaque `"`. Un joker (`CommandLine="*OfficUpdater*"`) donne le même résultat, beaucoup plus simplement.
-
 **Réponse** : `Chris.fort`
 
 ### Question 4 — Quel utilisateur RH a utilisé un binaire système (LOLBIN) pour télécharger un payload depuis un site de partage ?
