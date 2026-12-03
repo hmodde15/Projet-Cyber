@@ -17,9 +17,6 @@ Une alerte IDS signale un **processus suspect** sur un poste du service **RH**. 
 | **RH** | Haroon, Chris, Diana | `HR_01`, `HR_02`… |
 | **Marketing** | Bell, Amelia, Deepak | — |
 
-> [!TIP]
-> Méthode utilisée dans toute la room : **`rare`** pour faire ressortir ce qui n'apparaît qu'une fois. Voir la fiche [Splunk](../../02-Notes/10-Cheatsheet_Splunk.md).
-
 ---
 
 ## 1. Questions
