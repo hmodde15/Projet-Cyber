@@ -102,7 +102,7 @@ file gap1.cab
 `gap1.cab` **n'est pas une archive CAB** : c'est une **DLL Windows 32 bits** (`PE32 executable (DLL)`). L'extension `.cab` sert à la faire passer pour une archive inoffensive (**masquerading**).
 
 > [!WARNING]
-> Réflexe à retenir : **l'extension ne prouve rien**, toujours vérifier avec `file` (ou les magic bytes : `4D 5A` = `MZ` = exécutable Windows).
+> Réflexe à retenir : **l'extension ne prouve rien**, toujours vérifier avec `file`.
 
 On calcule ensuite le hash pour VirusTotal :
 
