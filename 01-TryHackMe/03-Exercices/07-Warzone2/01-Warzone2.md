@@ -180,9 +180,6 @@ event_type=="alert" | alerts := union(alert.category) by src_ip, dest_ip
 
 **Réponse** : `64[.]225[.]65[.]166,142[.]93[.]211[.]176`
 
-> [!IMPORTANT]
-> La signature `ET POLICY OpenSSL Demo CA - Internet Widgits Pty` signale un **certificat TLS par défaut d'OpenSSL** (*Internet Widgits Pty Ltd* est la valeur par défaut). Suricata la classe « non suspecte », mais un serveur Internet qui présente ce certificat a été monté **à la va-vite** : c'est très fréquent sur l'infrastructure C2. Les deux IP sont d'ailleurs hébergées chez **DigitalOcean**.
-
 ### Question 9 — Première IP *Not Suspicious* : quels domaines malveillants associés à cette IP apparaissent dans le trafic ? (ordre alphabétique, défangés)
 
 **Méthode** : VirusTotal → `64.225.65.166` → **Relations** → **Passive DNS Replication** (les domaines qui ont pointé vers cette IP), puis recouper avec les requêtes DNS du PCAP.
