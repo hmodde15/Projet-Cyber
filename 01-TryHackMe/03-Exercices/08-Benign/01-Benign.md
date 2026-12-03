@@ -150,6 +150,5 @@ Le dernier argument de `certutil` est le **nom du fichier de sortie**.
 
 > [!TIP]
 > **À retenir**
-> - **`rare`** fait ressortir en une requête le compte usurpateur (`Amel1a`) et la commande malveillante (`certutil`).
 > - Cliquer sur un champ dans la barre de gauche (**CommandLine**) affiche ses valeurs sans écrire de requête.
 > - **`certutil -urlcache -f <URL> <fichier>`** est un grand classique des **LOLBINs** : un binaire Windows légitime détourné pour télécharger.
