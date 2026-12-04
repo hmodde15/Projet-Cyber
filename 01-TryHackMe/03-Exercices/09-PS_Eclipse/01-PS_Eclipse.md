@@ -114,22 +114,6 @@ La question en contient en fait **deux**, et le format `User;CommandLine` demand
 
 La commande `/Run` ne porte aucun privilège elle-même : elle dit seulement « exécute la tâche maintenant ». C'est la **tâche** qui porte le `/RU SYSTEM`.
 
-J'ai d'abord trouvé la réponse par déduction. Pour la **prouver**, on cherche le processus du binaire lui-même et le compte sous lequel il tourne :
-
-```spl
-index=main EventCode=1 Image="*OUTSTANDING_GUTTER*"
-| table _time, User, Image, ParentImage
-```
-
-![Le binaire exécuté en SYSTEM](00-Images/binaire_system.png)
-
-| Champ | Valeur | Ce que ça prouve |
-|:--|:--|:--|
-| `_time` | 2022-05-16 13:34:23 | Exécution juste après le `/Run` |
-| `User` | **`NT AUTHORITY\SYSTEM`** | Le binaire tourne bien avec les **privilèges maximaux** |
-| `Image` | `C:\Windows\Temp\OUTSTANDING_GUTTER.exe` | C'est bien le binaire téléchargé |
-| `ParentImage` | **`C:\Windows\System32\svchost.exe`** | Il est lancé par le **service Planificateur de tâches** (hébergé dans `svchost.exe`), et non directement par keegan |
-
 > [!NOTE]
 > Un exécutable lancé depuis `C:\Windows\Temp\` avec `svchost.exe` comme parent et le compte SYSTEM est la signature typique d'une **tâche planifiée malveillante**.
 
