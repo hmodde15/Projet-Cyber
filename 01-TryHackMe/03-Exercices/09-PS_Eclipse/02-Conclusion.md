@@ -15,7 +15,7 @@ PowerShell -enc ─► Defender désactivé ─► OUTSTANDING_GUTTER.exe (ngrok
 | 1 | **Exécution** | `powershell.exe -exec bypass -enc …` lancé sous le compte de **keegan** |
 | 2 | **Évasion** | `Set-MpPreference -DisableRealtimeMonitoring $true` : protection en temps réel de **Defender désactivée** |
 | 3 | **Téléchargement** | `OUTSTANDING_GUTTER.exe` récupéré depuis `886e-181-215-214-32.ngrok.io` vers `C:\Windows\Temp\` |
-| 4 | **Élévation / persistance** | Tâche planifiée `OUTSTANDING_GUTTER.exe` en **`/RU SYSTEM`**, déclenchée par l'événement 777, puis lancée avec `/Run` |
+| 4 | **Élévation / persistance** | Tâche planifiée `OUTSTANDING_GUTTER.exe` en **`/RU SYSTEM`**, déclenchée par l'événement 777, puis lancée avec `/Run` : le binaire s'exécute à 13:34:23 en **`NT AUTHORITY\SYSTEM`**, avec `svchost.exe` (Planificateur de tâches) comme parent |
 | 5 | **Command & Control** | Le binaire contacte `9030-181-215-214-32.ngrok.io` (`3.22.30.40`) |
 | 6 | **Téléchargement** | `C:\Windows\Temp\script.ps1` déposé : en réalité **`BlackSun.ps1`** (38/61 sur VirusTotal) |
 | 7 | **Impact** | Fichiers chiffrés avec l'extension **`.BlackSun`**, note `BlackSun_README.txt`, fond d'écran `blacksun.jpg` |
