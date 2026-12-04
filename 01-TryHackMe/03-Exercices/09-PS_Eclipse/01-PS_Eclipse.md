@@ -141,7 +141,7 @@ index=main ps1
 
 ![Création du script](00-Images/script_ps1.png)
 
-Event ID **11** : `powershell.exe` crée **`C:\Windows\Temp\script.ps1`**, dans le même dossier que `OUTSTANDING_GUTTER.exe`.
+`powershell.exe` crée **`C:\Windows\Temp\script.ps1`**, dans le même dossier que `OUTSTANDING_GUTTER.exe`.
 
 **Réponse** : `script.ps1`
 
