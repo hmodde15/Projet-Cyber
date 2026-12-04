@@ -141,8 +141,6 @@ index=main ps1
 
 ![Création du script](00-Images/script_ps1.png)
 
-`powershell.exe` crée **`C:\Windows\Temp\script.ps1`**, dans le même dossier que `OUTSTANDING_GUTTER.exe`.
-
 **Réponse** : `script.ps1`
 
 ### Question 8 — Le script a été signalé comme malveillant : quel est son vrai nom ?
