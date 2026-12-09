@@ -13,6 +13,6 @@
 
 <div align="center">
 
-Ce dossier regroupe mes cours, mes notes et les exercices de la plateforme.
+Ce dossier regroupe mes cours, mes notes, mes playbooks d'investigation et les exercices de la plateforme.
 
 https://tryhackme.com/p/Hugoatt?utm_campaign=social_share&utm_medium=social&utm_content=profile&cardVersion=f59aab8cc789&utm_source=copy&share_date=2026-12-01&sharerId=63da6a83fd08fd0048181047
